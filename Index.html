@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messo: share moments, chat, go viral</title>
+<meta name="description" content="Messo is a social video app for Android. Share videos and photos, post stories, send voice notes and build streaks with friends. Free.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Messo">
+<meta property="og:description" content="Share moments. Chat. Go viral. Free for Android.">
+<meta property="og:type" content="website">
+<style>
+:root{--o:#FF3B7F;--o2:#FF8A3D;--bg:#0B0B0F;--card:#15151B;--line:#262626;--tx:#fff;--mut:#9a9a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--o)}
+nav a.link{color:var(--mut);margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:60px 0 50px;position:relative;z-index:0}
+.hero:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(560px,100%);height:100%;background:url(messo-logo.png) center/contain no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);z-index:-1}
+.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.1;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--o),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:520px;margin:18px auto 30px;font-size:18px}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--o),var(--o2));color:#fff;font-weight:800;padding:16px 34px;border-radius:40px;font-size:18px;box-shadow:0 0 30px rgba(255,59,127,.35)}
+.small{color:var(--mut);font-size:13px;margin-top:12px}
+section{padding:46px 0}
+h2{font-size:30px;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{color:var(--o);margin-bottom:6px;font-size:18px}
+.card p{color:var(--mut);font-size:15px}
+.phone{max-width:260px;margin:0 auto;border:3px solid var(--line);border-radius:34px;padding:60px 20px;text-align:center;color:var(--mut);background:var(--card)}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 64px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+.about p{color:var(--mut);font-size:17px;max-width:680px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">MESSO</div><div><a class="link" href="#about">About</a><a class="link" href="#features">Features</a><a class="link" href="#faq">FAQ</a></div></nav>
+
+<header class="hero">
+<h1>Share moments.<br><span>Chat. Go viral.</span></h1>
+<p>Messo is a social video app where you post videos and photos, share stories, send voice notes and keep streaks going with your friends.</p>
+<a class="btn" href="https://github.com/darwine-tech/messo-app/releases/download/v1/Messo-v1.apk">Download for Android</a>
+<div class="small">Version 1 · 98 MB · Android only · Free</div>
+</header>
+
+<section id="about" class="about">
+<h2>What is Messo?</h2>
+<p>Messo is a new social app built for people who like to share short videos and talk with friends in one place. You scroll a feed of videos and photos, post your own, add a story that disappears, and message your friends with text, photos and voice notes. It is built by one developer, Darwine Tech, and is in early testing, so it keeps getting better every week.</p>
+</section>
+
+<section id="features">
+<h2>Everything in one app</h2>
+<div class="sub">Here is what you can do today.</div>
+<div class="grid">
+<div class="card"><h3>Videos and photos</h3><p>Post short videos with captions and photos to your feed. Double-tap any photo to like it, and tap it once to view it full screen.</p></div>
+<div class="card"><h3>Stories</h3><p>Share a moment that disappears. Friends can watch it from the top of the app.</p></div>
+<div class="card"><h3>Chat and voice notes</h3><p>Send text, photos and voice notes. See when friends are typing, react to messages, and pin your favourite chats.</p></div>
+<div class="card"><h3>Streaks</h3><p>Start a streak with a friend. If you both message every day, the flame and the count keep growing. Both of you must agree to start one.</p></div>
+<div class="card"><h3>Notes</h3><p>Leave a short note at the top of your inbox that your friends can see for 24 hours.</p></div>
+<div class="card"><h3>Dark and light mode</h3><p>Messo follows your phone, so it is easy on your eyes at night.</p></div>
+</div>
+</section>
+
+<section>
+<h2>See it in action</h2>
+<div class="sub">Screenshots are coming soon.</div>
+<div class="phone">App screenshots<br>coming soon</div>
+</section>
+
+<section>
+<h2>How to install</h2>
+<div class="sub">It takes about a minute.</div>
+<div class="steps">
+<div class="step"><b>Tap the Download button.</b> The file Messo-v1.apk saves to your phone.</div>
+<div class="step"><b>Open the file.</b> If Android asks, allow installs from your browser or files app. This is normal for apps outside the Play Store.</div>
+<div class="step"><b>Open Messo and sign up.</b> Pick a name and you are in.</div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Questions</h2>
+<div class="sub">Quick answers.</div>
+<details><summary>Is Messo free?</summary><p>Yes. Messo is free to download and use.</p></details>
+<details><summary>Is it safe to install?</summary><p>The app comes straight from the developer's own GitHub page, not from a random site. Android shows a warning for any app outside the Play Store, and that is expected. Only download it from this page.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>Not yet. Messo is Android only for now.</p></details>
+<details><summary>Why is it not on the Play Store?</summary><p>Messo is in early testing with a small group of people. A Play Store release may come later.</p></details>
+<details><summary>I found a bug. What do I do?</summary><p>Tell the developer directly. Early testers shape what gets fixed first.</p></details>
+<details><summary>How do I report a post?</summary><p>Tap Report on any post that is not yours, and the developer will review it.</p></details>
+</section>
+</div>
+
+<footer>© 2026 Messo · Early testing · Built by Darwine Tech</footer>
+</body>
+</html>
