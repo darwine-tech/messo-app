@@ -4,103 +4,175 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Messo: share moments, chat, go viral</title>
-<meta name="description" content="Messo is a social video app for Android. Share videos and photos, post stories, send voice notes and build streaks with friends. Free.">
-<meta name="theme-color" content="#000000">
+<meta name="description" content="Messo is a free social video app for Android. Post videos, share stories, send voice notes, build streaks.">
+<meta name="theme-color" content="#0B0B0F">
 <meta property="og:title" content="Messo">
-<meta property="og:description" content="Share moments. Chat. Go viral. Free for Android.">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Share moments. Chat. Go viral.">
+<meta property="og:image" content="messo-logo.png">
+<link rel="icon" href="messo-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--o:#FF3B7F;--o2:#FF8A3D;--bg:#0B0B0F;--card:#15151B;--line:#262626;--tx:#fff;--mut:#9a9a9a}
+:root{--p:#FF3B7F;--o:#FF8A3D;--bg:#0B0B0F;--card:#15151B;--line:#26262e;--mut:#9a9aa5}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#fff;line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:0;pointer-events:none}
+.g1{width:340px;height:340px;background:var(--p);top:-80px;left:-100px;animation:fl1 9s ease-in-out infinite}
+.g2{width:300px;height:300px;background:var(--o);bottom:-60px;right:-80px;animation:fl2 11s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(80px,120px)}}
+@keyframes fl2{50%{transform:translate(-90px,-100px)}}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--o)}
-nav a.link{color:var(--mut);margin-left:18px;font-size:14px}
-.hero{text-align:center;padding:60px 0 50px;position:relative;z-index:0}
-.hero:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(560px,100%);height:100%;background:url(messo-logo.png) center/contain no-repeat;opacity:.22;-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);mask-image:linear-gradient(to bottom,#000 30%,transparent 100%);z-index:-1}
-.hero h1{font-size:clamp(36px,8vw,64px);line-height:1.1;font-weight:900}
-.hero h1 span{background:linear-gradient(90deg,var(--o),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mut);max-width:520px;margin:18px auto 30px;font-size:18px}
-.btn{display:inline-block;background:linear-gradient(90deg,var(--o),var(--o2));color:#fff;font-weight:800;padding:16px 34px;border-radius:40px;font-size:18px;box-shadow:0 0 30px rgba(255,59,127,.35)}
-.small{color:var(--mut);font-size:13px;margin-top:12px}
-section{padding:46px 0}
-h2{font-size:30px;margin-bottom:8px}
-.sub{color:var(--mut);margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{color:var(--o);margin-bottom:6px;font-size:18px}
-.card p{color:var(--mut);font-size:15px}
-.phone{max-width:260px;margin:0 auto;border:3px solid var(--line);border-radius:34px;padding:60px 20px;text-align:center;color:var(--mut);background:var(--card)}
-.steps{counter-reset:s;display:grid;gap:14px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 64px;position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}
-details p{color:var(--mut);margin-top:10px;font-size:15px}
-.about p{color:var(--mut);font-size:17px;max-width:680px}
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:13px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:20px}
+.logo img{width:34px;height:34px;border-radius:9px}
+.navbtn{background:linear-gradient(90deg,var(--p),var(--o));padding:9px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.hero{text-align:center;padding:50px 0 30px}
+.tag{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:6px 14px;border-radius:30px;font-size:13px;color:var(--mut);margin-bottom:22px}
+h1{font-size:clamp(44px,12vw,96px);line-height:1;font-weight:900;letter-spacing:-1px}
+h1 .row{display:block}
+h1 .l{display:inline-block;animation:bounce 2.4s ease-in-out infinite}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
+h1 .hot .l{background:linear-gradient(180deg,var(--p),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:19px;max-width:480px;margin:22px auto 30px}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--p),var(--o));color:#fff;font-weight:800;font-size:19px;padding:17px 38px;border-radius:50px;box-shadow:0 10px 40px rgba(255,59,127,.4);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 10px 60px rgba(255,138,61,.55)}}
+.meta{color:var(--mut);font-size:13px;margin-top:14px}
+.stage{margin:40px 0 10px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:22px;width:max-content;animation:slide 28s linear infinite}
+.stage:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ph{flex:0 0 auto;width:220px;border:4px solid #2a2a33;border-radius:30px;overflow:hidden;background:#000;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.ph:nth-child(odd){transform:translateY(14px)}
+.ph img{display:block;width:100%;height:auto}
+.ph .blur{position:absolute;left:0;right:0;height:62%;top:30%;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+section{padding:54px 0}
+h2{font-size:clamp(28px,6vw,42px);font-weight:900;margin-bottom:26px;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;transition:transform .25s,border-color .25s}
+.f:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--p)}
+.f .e{font-size:34px;display:block;margin-bottom:8px;animation:wob 3s ease-in-out infinite}
+.f:nth-child(2n) .e{animation-delay:.5s}.f:nth-child(3n) .e{animation-delay:1s}
+@keyframes wob{50%{transform:translateY(-6px) rotate(8deg)}}
+.f b{display:block;font-size:17px}
+.f span.t{color:var(--mut);font-size:14px}
+.founder{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;max-width:640px;margin:0 auto}
+.founder img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--p);flex:0 0 auto}
+.founder h3{font-size:22px}
+.founder .role{color:var(--o);font-weight:700;font-size:14px;margin:2px 0 8px}
+.founder p{color:var(--mut);font-size:15px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;text-align:center}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.how i{display:flex;width:40px;height:40px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(90deg,var(--p),var(--o));font-style:normal;font-weight:900;align-items:center;justify-content:center}
+.last{text-align:center}
+.stack{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stack span{background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.gh{text-align:center;margin-top:18px}
+.gh a{color:var(--o);font-weight:700}
+.fb{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.fb textarea,.fb input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;color:#fff;font:inherit;font-size:15px;outline:none}
+.fb textarea:focus,.fb input:focus{border-color:var(--p)}
+.fb button{background:linear-gradient(90deg,var(--p),var(--o));border:0;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:14px;border-radius:40px;cursor:pointer}
+.fb small{color:var(--mut);text-align:center}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
+.rv{opacity:0;transform:translateY(30px);transition:all .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:520px){.founder{flex-direction:column;text-align:center}.ph{width:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="glow g1"></div><div class="glow g2"></div>
 <div class="wrap">
-<nav><div class="logo">MESSO</div><div><a class="link" href="#about">About</a><a class="link" href="#features">Features</a><a class="link" href="#faq">FAQ</a></div></nav>
+<nav><div class="logo"><img src="messo-logo.png" alt="">MESSO</div><a class="navbtn" href="https://github.com/darwine-tech/messo-app/releases/download/v1/Messo-v1.apk">Get the app</a></nav>
 
 <header class="hero">
-<h1>Share moments.<br><span>Chat. Go viral.</span></h1>
-<p>Messo is a social video app where you post videos and photos, share stories, send voice notes and keep streaks going with your friends.</p>
-<a class="btn" href="https://github.com/darwine-tech/messo-app/releases/download/v1/Messo-v1.apk">Download for Android</a>
-<div class="small">Version 1 · 98 MB · Android only · Free</div>
+<div class="tag">Now in early access on Android</div>
+<h1 id="title"><span class="row">Share moments.</span><span class="row hot">Go viral.</span></h1>
+<p>Videos, stories, voice notes and streaks with your friends. All in one app.</p>
+<a class="cta" href="https://github.com/darwine-tech/messo-app/releases/download/v1/Messo-v1.apk">Download for Android</a>
+<div class="meta">Free · 98 MB · Version 1</div>
 </header>
+</div>
 
-<section id="about" class="about">
-<h2>What is Messo?</h2>
-<p>Messo is a new social app built for people who like to share short videos and talk with friends in one place. You scroll a feed of videos and photos, post your own, add a story that disappears, and message your friends with text, photos and voice notes. It is built by one developer, Darwine Tech, and is in early testing, so it keeps getting better every week.</p>
-</section>
+<div class="stage"><div class="track" id="track">
+<div class="ph"><img src="home.jpg" alt="Messo home feed"></div>
+<div class="ph"><img src="discover.jpg" alt="Discover people"></div>
+<div class="ph"><img src="inbox.jpg" alt="Chats inbox"><div class="blur"></div></div>
+<div class="ph"><img src="profile.jpg" alt="Profile"></div>
+</div></div>
 
-<section id="features">
-<h2>Everything in one app</h2>
-<div class="sub">Here is what you can do today.</div>
-<div class="grid">
-<div class="card"><h3>Videos and photos</h3><p>Post short videos with captions and photos to your feed. Double-tap any photo to like it, and tap it once to view it full screen.</p></div>
-<div class="card"><h3>Stories</h3><p>Share a moment that disappears. Friends can watch it from the top of the app.</p></div>
-<div class="card"><h3>Chat and voice notes</h3><p>Send text, photos and voice notes. See when friends are typing, react to messages, and pin your favourite chats.</p></div>
-<div class="card"><h3>Streaks</h3><p>Start a streak with a friend. If you both message every day, the flame and the count keep growing. Both of you must agree to start one.</p></div>
-<div class="card"><h3>Notes</h3><p>Leave a short note at the top of your inbox that your friends can see for 24 hours.</p></div>
-<div class="card"><h3>Dark and light mode</h3><p>Messo follows your phone, so it is easy on your eyes at night.</p></div>
+<div class="wrap">
+<section class="rv">
+<h2>Made to be shared</h2>
+<div class="feat">
+<div class="f"><span class="e">🎬</span><b>Videos and photos</b><span class="t">Post it. Double-tap to love it.</span></div>
+<div class="f"><span class="e">✨</span><b>Stories</b><span class="t">Here today, gone tomorrow.</span></div>
+<div class="f"><span class="e">🎙️</span><b>Voice notes</b><span class="t">Say it, don't type it.</span></div>
+<div class="f"><span class="e">🔥</span><b>Streaks</b><span class="t">Keep the flame alive with your people.</span></div>
+<div class="f"><span class="e">📌</span><b>Pinned chats</b><span class="t">Your favourites stay on top.</span></div>
+<div class="f"><span class="e">🌙</span><b>Dark and light</b><span class="t">Easy on the eyes, day or night.</span></div>
 </div>
 </section>
 
-<section>
-<h2>See it in action</h2>
-<div class="sub">Screenshots are coming soon.</div>
-<div class="phone">App screenshots<br>coming soon</div>
-</section>
-
-<section>
-<h2>How to install</h2>
-<div class="sub">It takes about a minute.</div>
-<div class="steps">
-<div class="step"><b>Tap the Download button.</b> The file Messo-v1.apk saves to your phone.</div>
-<div class="step"><b>Open the file.</b> If Android asks, allow installs from your browser or files app. This is normal for apps outside the Play Store.</div>
-<div class="step"><b>Open Messo and sign up.</b> Pick a name and you are in.</div>
+<section class="rv">
+<h2>Meet the founder</h2>
+<div class="founder">
+<img src="profile-pic.jpg" alt="Darwine Tech" onerror="this.style.display='none'">
+<div><h3>Darwine Tech</h3><div class="role">Founder and CEO, Messo</div><p>Built Messo from scratch, on a phone, one late night at a time. Messo is for people who want a social app that feels like theirs.</p></div>
 </div>
 </section>
 
-<section id="faq">
-<h2>Questions</h2>
-<div class="sub">Quick answers.</div>
-<details><summary>Is Messo free?</summary><p>Yes. Messo is free to download and use.</p></details>
-<details><summary>Is it safe to install?</summary><p>The app comes straight from the developer's own GitHub page, not from a random site. Android shows a warning for any app outside the Play Store, and that is expected. Only download it from this page.</p></details>
-<details><summary>Is there an iPhone version?</summary><p>Not yet. Messo is Android only for now.</p></details>
-<details><summary>Why is it not on the Play Store?</summary><p>Messo is in early testing with a small group of people. A Play Store release may come later.</p></details>
-<details><summary>I found a bug. What do I do?</summary><p>Tell the developer directly. Early testers shape what gets fixed first.</p></details>
-<details><summary>How do I report a post?</summary><p>Tap Report on any post that is not yours, and the developer will review it.</p></details>
+<section class="rv">
+<h2>Built with</h2>
+<div class="stack"><span>React Native</span><span>Expo</span><span>Firebase</span><span>Cloudinary</span></div>
+<p class="gh"><a href="https://github.com/darwine-tech" target="_blank" rel="noopener">See more of my work on GitHub →</a></p>
 </section>
+
+<section class="rv">
+<h2>Tell me what you think</h2>
+<form class="fb" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<textarea name="message" rows="4" required placeholder="What do you love? What's broken? What should I add next?"></textarea>
+<input type="text" name="name" placeholder="Name (optional)">
+<button type="submit">Send feedback</button>
+<small>Anonymous. No account needed.</small>
+</form>
+</section>
+
+<section class="rv">
+<h2>Get it in a minute</h2>
+<div class="how">
+<div><i>1</i><b>Download</b><br><span style="color:var(--mut);font-size:14px">Tap the button.</span></div>
+<div><i>2</i><b>Install</b><br><span style="color:var(--mut);font-size:14px">Allow it if Android asks.</span></div>
+<div><i>3</i><b>Go</b><br><span style="color:var(--mut);font-size:14px">Sign up and post.</span></div>
+</div>
+</section>
+
+<section class="last rv">
+<h2>Ready?</h2>
+<a class="cta" href="https://github.com/darwine-tech/messo-app/releases/download/v1/Messo-v1.apk">Download Messo</a>
+</section>
+<footer>© 2026 Messo · Founded by Darwine Tech</footer>
 </div>
 
-<footer>© 2026 Messo · Early testing · Built by Darwine Tech</footer>
+<script>
+(function(){
+var t=document.getElementById('title'),i=0;
+t.querySelectorAll('.row').forEach(function(r){
+var s=r.textContent;r.textContent='';
+s.split('').forEach(function(c){
+var el=document.createElement('span');el.className='l';
+el.textContent=c===' '?'\u00a0':c;
+el.style.animationDelay=(i*0.07)+'s';i++;
+r.appendChild(el);
+});
+});
+var tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
